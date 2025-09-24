@@ -353,6 +353,174 @@
     }
   }
 
+  // Mobile Navigation
+  class MobileNavigation {
+    constructor() {
+      this.mobileToggle = $('#mobile-toggle');
+      this.mobileOverlay = $('#mobile-menu-overlay');
+      this.mobileNavLinks = $$('.mobile-nav-link');
+      this.body = document.body;
+      this.isOpen = false;
+      
+      if (this.mobileToggle && this.mobileOverlay) {
+        this.init();
+      }
+    }
+
+    init() {
+      // Toggle button click
+      this.mobileToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        this.toggleMenu();
+      });
+
+      // Close on overlay click
+      this.mobileOverlay.addEventListener('click', (e) => {
+        if (e.target === this.mobileOverlay) {
+          this.closeMenu();
+        }
+      });
+
+      // Navigation links click
+      this.mobileNavLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href');
+          
+          // Close menu first
+          this.closeMenu();
+          
+          // Then navigate to section
+          setTimeout(() => {
+            const targetSection = $(targetId);
+            if (targetSection) {
+              const headerHeight = $('.raven-header').offsetHeight;
+              const targetPosition = targetSection.offsetTop - headerHeight - 20;
+              
+              window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+              });
+            }
+          }, 300);
+        });
+      });
+
+      // Close on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && this.isOpen) {
+          this.closeMenu();
+        }
+      });
+
+      // Prevent scroll when menu is open
+      this.preventScrollWhenOpen();
+    }
+
+    toggleMenu() {
+      if (this.isOpen) {
+        this.closeMenu();
+      } else {
+        this.openMenu();
+      }
+    }
+
+    openMenu() {
+      this.isOpen = true;
+      this.mobileToggle.classList.add('active');
+      this.mobileOverlay.classList.add('active');
+      this.body.style.overflow = 'hidden';
+      
+      // Update active navigation link
+      this.updateActiveMobileNav();
+    }
+
+    closeMenu() {
+      this.isOpen = false;
+      this.mobileToggle.classList.remove('active');
+      this.mobileOverlay.classList.remove('active');
+      this.body.style.overflow = '';
+    }
+
+    updateActiveMobileNav() {
+      const scrollPosition = window.scrollY + 200;
+      const sections = $$('section[id]');
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute('id');
+        const mobileNavLink = $(`.mobile-nav-link[href="#${sectionId}"]`);
+
+        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+          this.mobileNavLinks.forEach(link => link.classList.remove('active'));
+          if (mobileNavLink) {
+            mobileNavLink.classList.add('active');
+          }
+        }
+      });
+    }
+
+    preventScrollWhenOpen() {
+      // Prevent background scroll on touch devices
+      this.mobileOverlay.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+      }, { passive: false });
+    }
+  }
+
+  // Performance optimizations
+  class PerformanceOptimizer {
+    constructor() {
+      this.init();
+    }
+
+    init() {
+      // Image lazy loading
+      this.lazyLoadImages();
+      
+      // Preload critical resources
+      this.preloadCriticalResources();
+      
+      // Optimize animations for low-end devices
+      this.optimizeAnimations();
+    }
+
+    lazyLoadImages() {
+      const images = $$('img[data-src]');
+      const imageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src;
+            img.removeAttribute('data-src');
+            imageObserver.unobserve(img);
+          }
+        });
+      });
+
+      images.forEach(img => imageObserver.observe(img));
+    }
+
+    preloadCriticalResources() {
+      // Preload hero image
+      const heroImage = new Image();
+      heroImage.src = 'assets/images/recursos/header.webp';
+    }
+
+    optimizeAnimations() {
+      // Reduce animations on low-end devices
+      if (navigator.hardwareConcurrency <= 2) {
+        document.documentElement.style.setProperty('--animation-duration', '0.2s');
+      }
+
+      // Respect user preferences
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.style.setProperty('--animation-duration', '0.01s');
+      }
+    }
+  }
+
   // Back to Top
   class BackToTop {
     constructor() {
@@ -385,12 +553,17 @@
   document.addEventListener('DOMContentLoaded', () => {
     console.log('🎨 Beauty Pro RAVEN Theme Initialized');
     
+    // Core functionality
     new HeaderController();
     new NavigationController();
+    new MobileNavigation();
     new ScrollAnimations();
     new ProjectsGallery();
     new ContactForm();
     new BackToTop();
+    
+    // Performance optimizations
+    new PerformanceOptimizer();
 
     // Add fade-in classes to service items with stagger
     const serviceItems = $$('.service-item');
@@ -399,7 +572,21 @@
       el.style.animationDelay = `${index * 0.1}s`;
     });
 
+    // Initialize mobile-specific optimizations
+    if (window.innerWidth <= 768) {
+      document.body.classList.add('mobile-device');
+      
+      // Optimize touch events
+      const touchElements = $$('a, button, .service-item, .project-item');
+      touchElements.forEach(el => {
+        el.style.cursor = 'pointer';
+        el.addEventListener('touchstart', () => {}, { passive: true });
+      });
+    }
+
     console.log('✨ All RAVEN components loaded successfully');
+    console.log('📱 Mobile navigation initialized');
+    console.log('⚡ Performance optimizations applied');
   });
 
 })();

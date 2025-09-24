@@ -17,7 +17,7 @@
   <meta property="og:description" content="Manicurista premium: esmaltado gel, nail art personalizado y spa de manos." />
   <meta property="og:image" content="https://images.unsplash.com/photo-1604654894613-6b57b7b9e3b6?q=80&w=1600&auto=format&fit=crop" />
   
-  <link rel="icon" href="frontend/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
   <!-- Google Fonts for Premium Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
   <!-- RAVEN Professional Theme -->
-  <link rel="stylesheet" href="frontend/assets/css/raven-style.css" />
+  <link rel="stylesheet" href="assets/css/raven-style.css" />
 </head>
 
 <body class="raven-theme">
@@ -34,8 +34,10 @@
   <header class="raven-header" id="header">
     <div class="container">
       <div class="header-content">
-        <div class="logo">
-        </div>
+        <a href="#home" class="logo">
+          <i class="fas fa-gem"></i>
+          <span>BEAUTY PRO</span>
+        </a>
         
         <nav class="main-nav" id="main-nav">
           <ul>
@@ -54,12 +56,27 @@
         </div>
       </div>
     </div>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+      <div class="mobile-menu-content">
+        <ul class="mobile-nav">
+          <li><a href="#home" class="mobile-nav-link">Inicio</a></li>
+          <li><a href="#services" class="mobile-nav-link">Servicios</a></li>
+          <li><a href="#about" class="mobile-nav-link">Nosotros</a></li>
+          <li><a href="#projects" class="mobile-nav-link">Galería</a></li>
+          <li><a href="#testimonios" class="mobile-nav-link">Testimonios</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contacto</a></li>
+          <li><a href="#contact" class="mobile-nav-link cta-button">Reservar Cita</a></li>
+        </ul>
+      </div>
+    </div>
   </header>
 
   <!-- Hero Section -->
   <section class="raven-hero" id="home">
     <div class="hero-overlay"></div>
-    <div class="hero-background" style="background-image: url('frontend/assets/images/recursos/header.webp');"></div>
+    <div class="hero-background" style="background-image: url('assets/images/recursos/header.webp');"></div>
     
     <div class="container">
       <div class="hero-content">
@@ -168,12 +185,12 @@
         <div class="raven-separator"></div>
         <div class="section-subtitle">Nuestra Galería</div>
         <h2>TRABAJOS REALIZADOS</h2>
-        <p>Descubre algunos de nuestros mejores trabajos in nail art y manicura profesional con técnicas avanzadas</p>
+        <p>Descubre algunos de nuestros mejores trabajos en nail art y manicura profesional con técnicas avanzadas</p>
       </div>
 
       <div class="projects-grid" id="gallery-grid">
         <div class="project-item fade-in">
-          <img src="frontend/assets/images/recursos/nails art floral premium.jpg" alt="Nail Art Floral Premium">
+          <img src="assets/images/recursos/nails art floral premium.jpg" alt="Nail Art Floral Premium">
           <div class="project-info">
             <h4>Nail Art Floral</h4>
             <p>Diseño premium personalizado con técnicas avanzadas de nail art y acabados profesionales</p>
@@ -184,7 +201,7 @@
         </div>
 
         <div class="project-item fade-in">
-          <img src="frontend/assets/images/recursos/gel frances moderno.jpg" alt="Gel Francés Moderno">
+          <img src="assets/images/recursos/gel frances moderno.jpg" alt="Gel Francés Moderno">
           <div class="project-info">
             <h4>Gel Francés Moderno</h4>
             <p>Acabado profesional elegante con técnica de gel y diseño contemporáneo refinado</p>
@@ -195,7 +212,7 @@
         </div>
 
         <div class="project-item fade-in">
-          <img src="frontend/assets/images/recursos/manicure clasico elegante.webp" alt="Manicure Clásico Elegante">
+          <img src="assets/images/recursos/manicure clasico elegante.webp" alt="Manicure Clásico Elegante">
           <div class="project-info">
             <h4>Manicure Clásico</h4>
             <p>Elegancia atemporal con técnicas tradicionales y acabado impecable de larga duración</p>
@@ -206,7 +223,7 @@
         </div>
 
         <div class="project-item fade-in">
-          <img src="frontend/assets/images/recursos/uñas acrilicas con cristales.jpg" alt="Uñas Acrílicas con Cristales">
+          <img src="assets/images/recursos/uñas acrilicas con cristales.jpg" alt="Uñas Acrílicas con Cristales">
           <div class="project-info">
             <h4>Acrílicas con Cristales</h4>
             <p>Lujo y sofisticación con cristales Swarovski y técnica acrílica de alta gama</p>
@@ -217,7 +234,7 @@
         </div>
 
         <div class="project-item fade-in">
-          <img src="frontend/assets/images/recursos/uñas diseño geometrico.jpg" alt="Uñas Diseño Geométrico">
+          <img src="assets/images/recursos/uñas diseño geometrico.jpg" alt="Uñas Diseño Geométrico">
           <div class="project-info">
             <h4>Diseño Geométrico</h4>
             <p>Arte moderno y preciso con patrones geométricos únicos y colores vibrantes</p>
@@ -228,7 +245,7 @@
         </div>
 
         <div class="project-item fade-in">
-          <img src="frontend/assets/images/recursos/imagenes acrilicas elegantes.jpg" alt="Imágenes Acrílicas Elegantes">
+          <img src="assets/images/recursos/imagenes acrilicas elegantes.jpg" alt="Imágenes Acrílicas Elegantes">
           <div class="project-info">
             <h4>Acrílicas Elegantes</h4>
             <p>Técnica profesional avanzada con acabado natural y durabilidad excepcional</p>
@@ -284,7 +301,7 @@
           
           <div class="about-image-premium slide-in-right">
             <div class="image-container">
-              <img src="frontend/assets/images/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez - Beauty Pro Professional">
+              <img src="assets/images/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez - Beauty Pro Professional">
               <div class="image-overlay">
                 <div class="experience-badge">
                   <span class="years">5+</span>
@@ -343,6 +360,25 @@
             </div>
           </div>
         </div>
+
+        <!-- Testimonial Premium -->
+        <div class="testimonial-premium fade-in">
+          <div class="testimonial-content">
+            <div class="testimonial-quote">
+              <i class="fas fa-quote-left"></i>
+              <p>"Mi pasión es hacer que cada clienta se sienta especial y única. Cada diseño es una obra de arte personalizada que refleja su personalidad y estilo."</p>
+            </div>
+            <div class="testimonial-author">
+              <div class="author-image">
+                <img src="RAVEN/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez">
+              </div>
+              <div class="author-info">
+                <h4>Sofía Martínez</h4>
+                <span>Fundadora & Nail Artist</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -368,7 +404,7 @@
           </blockquote>
           <div class="founder-info">
             <div class="founder-avatar">
-              <img src="frontend/assets/images/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez Avatar">
+              <img src="assets/images/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez Avatar">
             </div>
             <div class="founder-details">
               <h4>Sofía Martínez</h4>
@@ -571,11 +607,157 @@
     <i class="fas fa-chevron-up"></i>
   </div>
 
-  <!-- RAVEN Scripts -->
-  <script src="frontend/assets/js/raven-script.js"></script>
+  <!-- RAVEN Elegant Lightbox - No external dependencies -->
   
+  <!-- RAVEN Scripts -->
+  <script src="assets/js/raven-script.js"></script>
+  
+  <!-- Gallery Lightbox Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('🔍 DOM loaded, checking PhotoSwipe...');
+      
+      // Verificar elementos de galería
+      const gallery = document.querySelector('[data-pswp-gallery="galeria-principal"]');
+      const buttons = document.querySelectorAll('a.project-view-btn');
+      
+      console.log('Gallery container:', gallery);
+      console.log('Gallery buttons found:', buttons.length);
+      
+      if (!gallery || buttons.length === 0) {
+        console.error('❌ Gallery elements not found');
+        return;
+      }
+      
+      // Usar siempre el lightbox elegante personalizado
+      console.log('🎨 Using RAVEN elegant lightbox...');
+      createFallbackLightbox();
+    });
+    
+    // Lightbox elegant con navegación
+    function createFallbackLightbox() {
+      const buttons = document.querySelectorAll('a.project-view-btn');
+      let currentIndex = 0;
+      
+      // Array de imágenes para navegación
+      const images = Array.from(buttons).map(button => {
+        const card = button.closest('.project-item');
+        return {
+          src: button.href,
+          title: card.querySelector('h4').textContent,
+          description: card.querySelector('p').textContent
+        };
+      });
+      
+      buttons.forEach((button, index) => {
+        button.addEventListener('click', (e) => {
+          e.preventDefault();
+          currentIndex = index;
+          openLightbox();
+        });
+      });
+      
+      function openLightbox() {
+        const modal = document.createElement('div');
+        modal.className = 'raven-lightbox';
+        modal.innerHTML = `
+          <div class="raven-lightbox-overlay">
+            <div class="raven-lightbox-container">
+              <img class="raven-lightbox-image" src="${images[currentIndex].src}" alt="${images[currentIndex].title}">
+              <div class="raven-lightbox-info">
+                <h3>${images[currentIndex].title}</h3>
+                <p>${images[currentIndex].description}</p>
+                <span class="raven-lightbox-counter">${currentIndex + 1} / ${images.length}</span>
+              </div>
+              <button class="raven-lightbox-close">
+                <i class="fas fa-times"></i>
+              </button>
+              <button class="raven-lightbox-prev">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="raven-lightbox-next">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        
+        document.body.appendChild(modal);
+        document.body.style.overflow = 'hidden';
+        
+        // Event listeners
+        const closeBtn = modal.querySelector('.raven-lightbox-close');
+        const prevBtn = modal.querySelector('.raven-lightbox-prev');
+        const nextBtn = modal.querySelector('.raven-lightbox-next');
+        const imageEl = modal.querySelector('.raven-lightbox-image');
+        const titleEl = modal.querySelector('.raven-lightbox-info h3');
+        const descEl = modal.querySelector('.raven-lightbox-info p');
+        const counterEl = modal.querySelector('.raven-lightbox-counter');
+        
+        function closeModal() {
+          document.body.removeChild(modal);
+          document.body.style.overflow = 'auto';
+        }
+        
+        function updateImage() {
+          imageEl.src = images[currentIndex].src;
+          titleEl.textContent = images[currentIndex].title;
+          descEl.textContent = images[currentIndex].description;
+          counterEl.textContent = `${currentIndex + 1} / ${images.length}`;
+          
+          // Actualizar visibility de botones
+          prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
+          nextBtn.style.opacity = currentIndex === images.length - 1 ? '0.5' : '1';
+        }
+        
+        function prevImage() {
+          if (currentIndex > 0) {
+            currentIndex--;
+            updateImage();
+          }
+        }
+        
+        function nextImage() {
+          if (currentIndex < images.length - 1) {
+            currentIndex++;
+            updateImage();
+          }
+        }
+        
+        closeBtn.addEventListener('click', closeModal);
+        prevBtn.addEventListener('click', prevImage);
+        nextBtn.addEventListener('click', nextImage);
+        
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        
+        document.addEventListener('keydown', function keyHandler(e) {
+          switch(e.key) {
+            case 'Escape':
+              closeModal();
+              document.removeEventListener('keydown', keyHandler);
+              break;
+            case 'ArrowLeft':
+              prevImage();
+              break;
+            case 'ArrowRight':
+              nextImage();
+              break;
+          }
+        });
+        
+        // Animación de entrada
+        setTimeout(() => modal.classList.add('active'), 10);
+        updateImage();
+        
+        console.log('✅ Elegant lightbox opened:', images[currentIndex].title);
+      }
+    }
+  </script>
+
   <!-- Sanity CMS Integration -->
-  <script src="frontend/assets/js/sanity-client.js"></script>
+  <script src="assets/js/sanity-client.js"></script>
   
   <script>
     // Set current year in footer
