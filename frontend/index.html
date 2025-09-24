@@ -68,15 +68,16 @@
     </div>
   </div>
 
-  <!-- Floating Buttons -->
-  <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">
-    <i class="fas fa-arrow-up"></i>
-  </button>
-  
-  <a href="https://wa.me/56912345678?text=Hola%20Beauty%20Pro,%20me%20gustaría%20reservar%20una%20cita" 
-     class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-  </a>
+  <!-- Floating Buttons Container -->
+  <div class="floating-buttons-container">
+    <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+    <a href="https://wa.me/56912345678?text=Hola%20Beauty%20Pro,%20me%20gustaría%20reservar%20una%20cita" 
+       class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
 
   <!-- Hero Section -->
   <section class="raven-hero" id="home">
@@ -618,7 +619,17 @@
           </div>
         `;
         
+        // Ensure proper insertion and visibility
+        modal.style.display = 'flex';
+        modal.style.opacity = '0';
         document.body.appendChild(modal);
+        
+        // Force reflow and animate in
+        requestAnimationFrame(() => {
+          modal.style.opacity = '1';
+        });
+        
+        // Prevent background scrolling
         document.body.style.overflow = 'hidden';
         document.documentElement.style.overflow = 'hidden';
         
@@ -632,9 +643,14 @@
         const counterEl = modal.querySelector('.raven-lightbox-counter');
         
         function closeModal() {
-          document.body.removeChild(modal);
-          document.body.style.overflow = '';
-          document.documentElement.style.overflow = '';
+          modal.style.opacity = '0';
+          setTimeout(() => {
+            if (document.body.contains(modal)) {
+              document.body.removeChild(modal);
+            }
+            document.body.style.overflow = '';
+            document.documentElement.style.overflow = '';
+          }, 300);
         }
         
         function updateImage() {
@@ -762,14 +778,24 @@
       // ========== FLOATING BUTTONS FUNCTIONALITY ==========
       const backToTop = document.getElementById('back-to-top');
       
-      // Show/hide back to top button
-      window.addEventListener('scroll', () => {
+      // Show/hide back to top button with optimized throttling
+      let ticking = false;
+      
+      function updateBackToTopButton() {
         if (window.pageYOffset > 300) {
           backToTop.classList.add('visible');
         } else {
           backToTop.classList.remove('visible');
         }
-      });
+        ticking = false;
+      }
+      
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(updateBackToTopButton);
+          ticking = true;
+        }
+      }, { passive: true });
 
       // Back to top click
       backToTop.addEventListener('click', () => {
