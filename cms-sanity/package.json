@@ -26,7 +26,6 @@
     "styled-components": "^6.1.19"
   },
   "devDependencies": {
-    "@sanity/eslint-config-sanity": "^7.1.2",
     "eslint": "^8.55.0",
     "eslint-plugin-react": "^7.33.2",
     "eslint-plugin-react-hooks": "^4.6.0",

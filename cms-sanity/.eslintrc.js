@@ -5,8 +5,7 @@ module.exports = {
     node: true
   },
   extends: [
-    'eslint:recommended',
-    '@sanity/eslint-config-sanity'
+    'eslint:recommended'
   ],
   parserOptions: {
     ecmaVersion: 'latest',

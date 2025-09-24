@@ -30,6 +30,10 @@
   "devDependencies": {
     "concurrently": "^8.2.2"
   },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/tu-usuario/beauty-pro.git"
@@ -47,9 +51,5 @@
     "premium-website"
   ],
   "author": "Beauty Pro Team",
-  "license": "MIT",
-  "engines": {
-    "node": ">=18.0.0",
-    "npm": ">=9.0.0"
-  }
+  "license": "MIT"
 }
