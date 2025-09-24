@@ -619,19 +619,28 @@
           </div>
         `;
         
-        // Ensure proper insertion and visibility
+        // Force positioning and reset any transforms
+        modal.style.position = 'fixed';
+        modal.style.top = '0';
+        modal.style.left = '0';
+        modal.style.right = '0';
+        modal.style.bottom = '0';
+        modal.style.zIndex = '999999';
+        modal.style.transform = 'none';
         modal.style.display = 'flex';
         modal.style.opacity = '0';
+        
+        // Insert into body (not relative to current scroll position)
         document.body.appendChild(modal);
+        
+        // Prevent background scrolling immediately
+        document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
         
         // Force reflow and animate in
         requestAnimationFrame(() => {
           modal.style.opacity = '1';
         });
-        
-        // Prevent background scrolling
-        document.body.style.overflow = 'hidden';
-        document.documentElement.style.overflow = 'hidden';
         
         // Event listeners
         const closeBtn = modal.querySelector('.raven-lightbox-close');
@@ -644,13 +653,21 @@
         
         // Make functions global for inline onclick handlers
         window.closeModal = function() {
+          if (!modal) return;
+          
           modal.style.opacity = '0';
           setTimeout(() => {
             if (document.body.contains(modal)) {
               document.body.removeChild(modal);
             }
+            // Reset body styles
             document.body.style.overflow = '';
             document.documentElement.style.overflow = '';
+            
+            // Clean up global functions
+            delete window.closeModal;
+            delete window.prevImage;
+            delete window.nextImage;
           }, 300);
         };
         
@@ -675,6 +692,21 @@
           const counterEl = modal.querySelector('.raven-lightbox-counter');
           const prevBtn = modal.querySelector('.raven-lightbox-prev');
           const nextBtn = modal.querySelector('.raven-lightbox-next');
+          
+          if (!imageEl || !images[currentIndex]) return;
+          
+          // Reset image opacity during loading
+          imageEl.style.opacity = '0.5';
+          
+          // Handle image loading with error fallback
+          imageEl.onload = function() {
+            this.style.opacity = '1';
+          };
+          
+          imageEl.onerror = function() {
+            console.error('Failed to load image:', images[currentIndex].src);
+            this.style.opacity = '1'; // Show broken image rather than hide
+          };
           
           imageEl.src = images[currentIndex].src;
           titleEl.textContent = images[currentIndex].title;
@@ -724,11 +756,16 @@
           }
         }, { passive: true });
         
-        // Animación de entrada
-        setTimeout(() => modal.classList.add('active'), 10);
-        updateImage();
+        // Force final positioning check
+        setTimeout(() => {
+          modal.style.position = 'fixed';
+          modal.style.top = '0';
+          modal.style.left = '0';
+          modal.style.transform = 'none';
+          updateImage();
+        }, 10);
         
-        console.log('✅ Elegant lightbox opened:', images[currentIndex].title);
+        console.log('✅ Lightbox opened (always centered):', images[currentIndex].title);
       }
     }
   </script>
