@@ -1,0 +1,25 @@
+{
+  "name": "beauty-pro-manicurista",
+  "version": "1.0.0",
+  "description": "Beauty Pro - Sitio web profesional para manicurista especializada",
+  "main": "frontend/index.html",
+  "scripts": {
+    "start": "echo 'Static site - no server needed'",
+    "build": "echo 'No build process required for static site'",
+    "dev": "python -m http.server 8000 --directory frontend"
+  },
+  "keywords": [
+    "manicura",
+    "nail-art",
+    "beauty",
+    "profesional",
+    "viña-del-mar"
+  ],
+  "author": "Beauty Pro",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/beauty-pro-manicurista.git"
+  },
+  "homepage": "https://beauty-pro-manicurista.vercel.app"
+}

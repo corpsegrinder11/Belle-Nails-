@@ -98,11 +98,11 @@ class BeautyProUX {
       this.registerModule('interactions', this.initInteractions.bind(this));
       this.registerModule('forms', this.initForms.bind(this));
       this.registerModule('scroll', this.initScrollEffects.bind(this));
-      this.registerModule('lightbox', this.initGalleryLightbox.bind(this));
+      // this.registerModule('lightbox', this.initGalleryLightbox.bind(this)); // Disabled lightbox functionality
       this.registerModule('services', this.initServiceIcons.bind(this));
       
       // Execute non-critical modules
-      ['animations', 'interactions', 'forms', 'scroll', 'lightbox', 'services'].forEach(name => {
+      ['animations', 'interactions', 'forms', 'scroll', 'services'].forEach(name => {
         if (!this.modules.has(name)) return;
         try {
           this.modules.get(name)();
@@ -356,12 +356,9 @@ class BeautyProUX {
 
   // ========= GALERÍA IRRESISTIBLE =========
   initGalleryEnhancements() {
-    // Función global para abrir lightbox desde cualquier lugar
+    // Gallery lightbox functionality disabled - cards are display only
     window.openGalleryLightbox = () => {
-      const firstImage = document.querySelector('.gallery-item-preview');
-      if (firstImage) {
-        firstImage.click();
-      }
+      console.log('Gallery lightbox disabled - images are display only');
     };
 
     // Mejorar efectos hover de galería

@@ -331,9 +331,6 @@ class SanityClient {
             <p>${trabajo.descripcion}</p>
             <div class="project-actions">
               <span class="project-badge ${badgeClass}">${badgeText}</span>
-              <a href="${imageUrl}" class="project-view-btn" data-pswp-width="800" data-pswp-height="1000">
-                <i class="fas fa-expand-alt"></i>
-              </a>
             </div>
           </div>
         </div>
