@@ -598,21 +598,21 @@
         const modal = document.createElement('div');
         modal.className = 'raven-lightbox';
         modal.innerHTML = `
-          <div class="raven-lightbox-overlay">
+          <div class="raven-lightbox-overlay" onclick="if(event.target === this) closeModal()">
             <div class="raven-lightbox-container">
-              <img class="raven-lightbox-image" src="${images[currentIndex].src}" alt="${images[currentIndex].title}">
+              <button class="raven-lightbox-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+              </button>
+              <img class="raven-lightbox-image" src="${images[currentIndex].src}" alt="${images[currentIndex].title}" onload="this.style.opacity='1'">
               <div class="raven-lightbox-info">
                 <h3>${images[currentIndex].title}</h3>
                 <p>${images[currentIndex].description}</p>
                 <span class="raven-lightbox-counter">${currentIndex + 1} / ${images.length}</span>
               </div>
-              <button class="raven-lightbox-close">
-                <i class="fas fa-times"></i>
-              </button>
-              <button class="raven-lightbox-prev">
+              <button class="raven-lightbox-prev" onclick="prevImage()" ${currentIndex === 0 ? 'style="opacity:0.5"' : ''}>
                 <i class="fas fa-chevron-left"></i>
               </button>
-              <button class="raven-lightbox-next">
+              <button class="raven-lightbox-next" onclick="nextImage()" ${currentIndex === images.length - 1 ? 'style="opacity:0.5"' : ''}>
                 <i class="fas fa-chevron-right"></i>
               </button>
             </div>
@@ -642,7 +642,8 @@
         const descEl = modal.querySelector('.raven-lightbox-info p');
         const counterEl = modal.querySelector('.raven-lightbox-counter');
         
-        function closeModal() {
+        // Make functions global for inline onclick handlers
+        window.closeModal = function() {
           modal.style.opacity = '0';
           setTimeout(() => {
             if (document.body.contains(modal)) {
@@ -651,9 +652,30 @@
             document.body.style.overflow = '';
             document.documentElement.style.overflow = '';
           }, 300);
-        }
+        };
+        
+        window.prevImage = function() {
+          if (currentIndex > 0) {
+            currentIndex--;
+            updateImage();
+          }
+        };
+        
+        window.nextImage = function() {
+          if (currentIndex < images.length - 1) {
+            currentIndex++;
+            updateImage();
+          }
+        };
         
         function updateImage() {
+          const imageEl = modal.querySelector('.raven-lightbox-image');
+          const titleEl = modal.querySelector('.raven-lightbox-info h3');
+          const descEl = modal.querySelector('.raven-lightbox-info p');
+          const counterEl = modal.querySelector('.raven-lightbox-counter');
+          const prevBtn = modal.querySelector('.raven-lightbox-prev');
+          const nextBtn = modal.querySelector('.raven-lightbox-next');
+          
           imageEl.src = images[currentIndex].src;
           titleEl.textContent = images[currentIndex].title;
           descEl.textContent = images[currentIndex].description;
@@ -664,42 +686,43 @@
           nextBtn.style.opacity = currentIndex === images.length - 1 ? '0.5' : '1';
         }
         
-        function prevImage() {
-          if (currentIndex > 0) {
-            currentIndex--;
-            updateImage();
-          }
-        }
-        
-        function nextImage() {
-          if (currentIndex < images.length - 1) {
-            currentIndex++;
-            updateImage();
-          }
-        }
-        
         closeBtn.addEventListener('click', closeModal);
         prevBtn.addEventListener('click', prevImage);
         nextBtn.addEventListener('click', nextImage);
         
         modal.addEventListener('click', (e) => {
-          if (e.target === modal) closeModal();
+          if (e.target === modal) window.closeModal();
         });
         
-        document.addEventListener('keydown', function keyHandler(e) {
+        // Keyboard navigation
+        function keyHandler(e) {
           switch(e.key) {
-            case 'Escape':
-              closeModal();
-              document.removeEventListener('keydown', keyHandler);
-              break;
-            case 'ArrowLeft':
-              prevImage();
-              break;
-            case 'ArrowRight':
-              nextImage();
-              break;
+            case 'Escape': window.closeModal(); break;
+            case 'ArrowLeft': window.prevImage(); break;
+            case 'ArrowRight': window.nextImage(); break;
           }
-        });
+        }
+        
+        document.addEventListener('keydown', keyHandler);
+        
+        // Mobile touch gestures
+        let touchStartX = 0;
+        modal.addEventListener('touchstart', (e) => {
+          touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        
+        modal.addEventListener('touchend', (e) => {
+          const touchEndX = e.changedTouches[0].clientX;
+          const diff = touchStartX - touchEndX;
+          
+          if (Math.abs(diff) > 50) {
+            if (diff > 0) {
+              window.nextImage();
+            } else {
+              window.prevImage();
+            }
+          }
+        }, { passive: true });
         
         // Animación de entrada
         setTimeout(() => modal.classList.add('active'), 10);

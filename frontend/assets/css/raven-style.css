@@ -654,23 +654,22 @@ p { margin-bottom: 20px; color: var(--gray); }
 .raven-lightbox-container {
   position: relative;
   max-width: 90vw;
-  max-height: 90vh;
+  max-height: 85vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  gap: 15px;
 }
 
 .raven-lightbox-image {
   max-width: 100%;
-  max-height: 80vh;
+  max-height: 70vh;
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  /* Force centering */
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
   display: block;
   margin: 0 auto;
 }
@@ -764,34 +763,66 @@ p { margin-bottom: 20px; color: var(--gray); }
 
 /* Mobile lightbox adjustments */
 @media (max-width: 768px) {
+  .raven-lightbox {
+    padding: 10px !important;
+  }
+  
+  .raven-lightbox-overlay {
+    padding: 10px !important;
+  }
+  
   .raven-lightbox-container {
-    max-width: 95vw;
-    max-height: 85vh;
+    max-width: 95vw !important;
+    max-height: 75vh !important;
+    gap: 8px !important;
   }
   
   .raven-lightbox-image {
-    max-height: 70vh;
+    max-height: 50vh !important;
+    max-width: 90vw !important;
+    border-radius: 6px !important;
   }
   
   .raven-lightbox-prev,
   .raven-lightbox-next {
-    width: 40px;
-    height: 40px;
-    font-size: 1rem;
+    width: 35px !important;
+    height: 35px !important;
+    font-size: 0.9rem !important;
+    left: 5px !important;
+    right: 5px !important;
   }
   
   .raven-lightbox-prev {
-    left: -60px;
+    left: 5px !important;
   }
   
   .raven-lightbox-next {
-    right: -60px;
+    right: 5px !important;
+  }
+  
+  .raven-lightbox-close {
+    top: 5px !important;
+    right: 5px !important;
+    width: 35px !important;
+    height: 35px !important;
   }
   
   .raven-lightbox-info {
-    margin-top: 5px;
-    padding: 12px 20px;
-    font-size: 0.85rem;
+    margin-top: 5px !important;
+    padding: 8px 12px !important;
+    font-size: 0.8rem !important;
+    max-width: 90vw !important;
+    box-sizing: border-box !important;
+  }
+  
+  .raven-lightbox-info h3 {
+    font-size: 0.9rem !important;
+    margin-bottom: 3px !important;
+  }
+  
+  .raven-lightbox-info p {
+    font-size: 0.75rem !important;
+    margin-bottom: 5px !important;
   }
   
   /* Fix floating buttons position in mobile */
@@ -1918,17 +1949,17 @@ body::before {
 /* ========== FLOATING BUTTONS FIXED ========== */
 .floating-buttons-container {
   position: fixed;
-  bottom: 25px;
-  right: 25px;
+  bottom: 20px;
+  right: 20px;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
   z-index: 9998;
 }
 
 .back-to-top {
-  width: 55px;
-  height: 55px;
+  width: 50px;
+  height: 50px;
   background: var(--primary);
   color: white;
   border: none;
@@ -1939,27 +1970,27 @@ body::before {
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(20px) scale(0.8);
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 6px 25px rgba(139, 90, 150, 0.4);
-  font-size: 1.2rem;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(139, 90, 150, 0.3);
+  font-size: 1rem;
 }
 
 .back-to-top.visible {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 .back-to-top:hover {
   background: var(--primary-light);
-  transform: translateY(-5px) scale(1.1);
-  box-shadow: 0 10px 35px rgba(139, 90, 150, 0.6);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(139, 90, 150, 0.4);
 }
 
 .whatsapp-float {
-  width: 65px;
-  height: 65px;
+  width: 60px;
+  height: 60px;
   background: #25D366;
   color: white;
   border-radius: 50%;
@@ -1967,25 +1998,20 @@ body::before {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  font-size: 1.6rem;
-  box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
-  animation: whatsappPulse 3s infinite;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-size: 1.5rem;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  animation: whatsappPulse 2s infinite;
+  transition: all 0.3s ease;
 }
 
 .whatsapp-float:hover {
-  transform: scale(1.15);
-  box-shadow: 0 10px 35px rgba(37, 211, 102, 0.6);
-  animation: none;
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
 }
 
 @keyframes whatsappPulse {
-  0%, 100% { 
-    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.4); 
-  }
-  50% { 
-    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4), 0 0 0 15px rgba(37, 211, 102, 0); 
-  }
+  0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4), 0 0 0 0 rgba(37, 211, 102, 0.4); }
+  50% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4), 0 0 0 10px rgba(37, 211, 102, 0); }
 }
 
 /* ========== MOBILE HAMBURGER MENU ========== */
