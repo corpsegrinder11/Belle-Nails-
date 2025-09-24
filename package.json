@@ -2,11 +2,7 @@
   "name": "beauty-pro-manicurista",
   "version": "1.0.0",
   "description": "Beauty Pro - Sitio web profesional para manicurista especializada",
-  "main": "frontend/index.html",
-  "scripts": {
-    "start": "echo 'Static site - no server needed'",
-    "dev": "python -m http.server 8000 --directory frontend"
-  },
+  "main": "index.html",
   "keywords": [
     "manicura",
     "nail-art",
