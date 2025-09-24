@@ -1,0 +1,44 @@
+{
+  "name": "beauty-pro-frontend",
+  "version": "1.0.0",
+  "description": "Frontend para Beauty Pro - Sitio web profesional de manicurista",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "start": "npx live-server --port=5500 --open=index.html",
+    "lint": "eslint assets/js/**/*.js --fix",
+    "lint:check": "eslint assets/js/**/*.js",
+    "format": "prettier --write assets/js/**/*.js assets/css/**/*.css",
+    "format:check": "prettier --check assets/js/**/*.js assets/css/**/*.css",
+    "validate": "npm run lint:check && npm run format:check",
+    "build": "npm run validate && echo 'Frontend validation passed!'",
+    "deploy:prepare": "npm run build && echo 'Ready for deployment!'"
+  },
+  "devDependencies": {
+    "eslint": "^8.55.0",
+    "prettier": "^3.1.0",
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/beauty-pro.git"
+  },
+  "keywords": [
+    "beauty",
+    "manicure",
+    "nail-art",
+    "spa",
+    "chile",
+    "vina-del-mar",
+    "responsive",
+    "cms"
+  ],
+  "author": "Beauty Pro Team",
+  "license": "MIT",
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ]
+}

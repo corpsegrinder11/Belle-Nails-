@@ -1,0 +1,55 @@
+{
+  "name": "beauty-pro-monorepo",
+  "version": "1.0.0",
+  "description": "Beauty Pro - Sitio web profesional con CMS para manicurista",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "cms-sanity"
+  ],
+  "scripts": {
+    "dev:frontend": "cd frontend && npm start",
+    "dev:cms": "cd cms-sanity && npm run dev",
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:cms\"",
+    "build:frontend": "cd frontend && npm run build",
+    "build:cms": "cd cms-sanity && npm run build",
+    "build": "npm run build:frontend && npm run build:cms",
+    "lint:frontend": "cd frontend && npm run lint",
+    "lint:cms": "cd cms-sanity && npm run lint",
+    "lint": "npm run lint:frontend && npm run lint:cms",
+    "format:frontend": "cd frontend && npm run format",
+    "format:cms": "cd cms-sanity && npm run format",
+    "format": "npm run format:frontend && npm run format:cms",
+    "validate": "npm run lint && npm run format",
+    "install:all": "npm install && cd frontend && npm install && cd ../cms-sanity && npm install",
+    "clean": "rm -rf node_modules frontend/node_modules cms-sanity/node_modules",
+    "seed": "cd cms-sanity && npm run seed",
+    "deploy:prepare": "npm run validate && npm run build",
+    "vercel:build": "npm run deploy:prepare"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tu-usuario/beauty-pro.git"
+  },
+  "keywords": [
+    "beauty",
+    "manicure",
+    "nail-art",
+    "spa",
+    "cms",
+    "sanity",
+    "chile",
+    "vina-del-mar",
+    "responsive",
+    "premium-website"
+  ],
+  "author": "Beauty Pro Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
