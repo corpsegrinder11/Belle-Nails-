@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Beauty Pro - Sitio web profesional para manicurista especializada",
   "main": "index.html",
+  "scripts": {
+    "build": "node build.js"
+  },
   "keywords": [
     "manicura",
     "nail-art",
