@@ -59,12 +59,12 @@
   <!-- Mobile Navigation Sidebar -->
   <div class="mobile-nav-overlay" id="mobile-nav-overlay">
     <div class="mobile-nav-menu">
-      <a href="#home" class="nav-link">🏠 Inicio</a>
-      <a href="#services" class="nav-link">💅 Servicios</a>
-      <a href="#gallery" class="nav-link">🖼️ Galería</a>
-      <a href="#about" class="nav-link">👩‍💼 Sobre Mí</a>
-      <a href="#contact" class="nav-link">📞 Contacto</a>
-      <a href="#contact" class="nav-link btn-primary">✨ Reservar Cita</a>
+      <a href="#home" class="nav-link">Inicio</a>
+      <a href="#services" class="nav-link">Servicios</a>
+      <a href="#projects" class="nav-link">Galería</a>
+      <a href="#about" class="nav-link">Sobre Mí</a>
+      <a href="#contact" class="nav-link">Contacto</a>
+      <a href="#contact" class="nav-link mobile-cta-btn">Reservar Cita</a>
     </div>
   </div>
 
@@ -538,14 +538,6 @@
     </div>
   </footer>
 
-  <!-- WhatsApp FAB -->
-  <a href="https://wa.me/56912345678?text=Hola%2C%20me%20gustaría%20agendar%20una%20cita%20para%20manicura" 
-     class="whatsapp-fab" 
-     target="_blank" 
-     aria-label="Contactar por WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-  </a>
-
   <!-- Back to Top -->
   <div class="back-to-top" id="back-to-top">
     <i class="fas fa-chevron-up"></i>
@@ -628,6 +620,7 @@
         
         document.body.appendChild(modal);
         document.body.style.overflow = 'hidden';
+        document.documentElement.style.overflow = 'hidden';
         
         // Event listeners
         const closeBtn = modal.querySelector('.raven-lightbox-close');
@@ -640,7 +633,8 @@
         
         function closeModal() {
           document.body.removeChild(modal);
-          document.body.style.overflow = 'auto';
+          document.body.style.overflow = '';
+          document.documentElement.style.overflow = '';
         }
         
         function updateImage() {
