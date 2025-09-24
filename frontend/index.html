@@ -56,17 +56,27 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Overlay -->
+  <!-- Mobile Navigation Sidebar -->
   <div class="mobile-nav-overlay" id="mobile-nav-overlay">
     <div class="mobile-nav-menu">
-      <a href="#home" class="nav-link">Inicio</a>
-      <a href="#services" class="nav-link">Servicios</a>
-      <a href="#gallery" class="nav-link">Galería</a>
-      <a href="#about" class="nav-link">Sobre Mí</a>
-      <a href="#contact" class="nav-link">Contacto</a>
-      <a href="#contact" class="nav-link btn-primary">Reservar Cita</a>
+      <a href="#home" class="nav-link">🏠 Inicio</a>
+      <a href="#services" class="nav-link">💅 Servicios</a>
+      <a href="#gallery" class="nav-link">🖼️ Galería</a>
+      <a href="#about" class="nav-link">👩‍💼 Sobre Mí</a>
+      <a href="#contact" class="nav-link">📞 Contacto</a>
+      <a href="#contact" class="nav-link btn-primary">✨ Reservar Cita</a>
     </div>
   </div>
+
+  <!-- Floating Buttons -->
+  <button class="back-to-top" id="back-to-top" aria-label="Volver arriba">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+  
+  <a href="https://wa.me/56912345678?text=Hola%20Beauty%20Pro,%20me%20gustaría%20reservar%20una%20cita" 
+     class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
 
   <!-- Hero Section -->
   <section class="raven-hero" id="home">
@@ -754,6 +764,26 @@
           }
         });
       }
+
+      // ========== FLOATING BUTTONS FUNCTIONALITY ==========
+      const backToTop = document.getElementById('back-to-top');
+      
+      // Show/hide back to top button
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      });
+
+      // Back to top click
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
     });
 
     // ========== PERFORMANCE OPTIMIZATIONS ==========
