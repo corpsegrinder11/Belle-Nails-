@@ -1,12 +1,8 @@
 {
-  "name": "beauty-pro-monorepo",
+  "name": "beauty-pro",
   "version": "1.0.0",
   "description": "Beauty Pro - Sitio web profesional con CMS para manicurista",
   "private": true,
-  "workspaces": [
-    "frontend",
-    "cms-sanity"
-  ],
   "scripts": {
     "dev:frontend": "cd frontend && npm start",
     "dev:cms": "cd cms-sanity && npm run dev",
