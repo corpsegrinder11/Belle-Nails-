@@ -5,7 +5,6 @@
   "main": "frontend/index.html",
   "scripts": {
     "start": "echo 'Static site - no server needed'",
-    "build": "echo 'No build process required for static site'",
     "dev": "python -m http.server 8000 --directory frontend"
   },
   "keywords": [

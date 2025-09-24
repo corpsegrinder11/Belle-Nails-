@@ -1,0 +1,8 @@
+cms-sanity/
+.git/
+node_modules/
+*.md
+.gitignore
+DEPLOY_INSTRUCTIONS.md
+INSTRUCCIONES_CMS.md
+NOTES.md
