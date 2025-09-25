@@ -287,29 +287,23 @@ p { margin-bottom: 20px; color: var(--gray); }
   text-decoration: none;
   font-weight: 700;
   font-size: 1.5rem;
-  color: var(--primary);
+  color: #000000;
   transition: all 0.3s ease;
 }
 
 .logo:hover {
   transform: scale(1.05);
-  color: var(--primary-light);
+  color: #000000;
 }
 
 .logo i {
   margin-right: 8px;
   font-size: 1.8rem;
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #000000;
 }
 
 .logo span {
-  background: linear-gradient(135deg, var(--primary), var(--primary-light));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #000000;
   font-weight: 800;
   letter-spacing: 0.5px;
 }
@@ -1352,10 +1346,7 @@ body::before {
 /* TESTIMONIOS SECTION */
 .testimonios-section {
   padding: 100px 0;
-  background: linear-gradient(135deg, 
-    rgba(139, 90, 150, 0.03) 0%, 
-    rgba(255, 255, 255, 0.98) 50%, 
-    rgba(196, 148, 209, 0.03) 100%);
+  background: transparent;
   position: relative;
 }
 
@@ -1556,17 +1547,19 @@ body::before {
   }
 }
 
-/* FOOTER - RAVEN REDESIGNED CON ATMOSFERA PREMIUM */
+/* FOOTER - ESTILO ELEGANTE MATCHING HEADER */
 .raven-footer {
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(25px) saturate(200%);
-  color: var(--gray-dark);
-  padding: 35px 0 25px;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, rgba(248, 215, 218, 0.9) 0%, rgba(221, 183, 240, 0.85) 30%, rgba(139, 90, 150, 0.8) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #2c2c2c;
+  padding: 32px 0 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
   margin-top: 0;
   position: relative;
-  box-shadow: 0 -8px 32px rgba(139, 90, 150, 0.12), 0 -2px 8px rgba(139, 90, 150, 0.06);
+  box-shadow: 0 -8px 32px rgba(139, 90, 150, 0.2);
   overflow: hidden;
+  font-family: 'Open Sans', Arial, sans-serif;
 }
 
 /* FOOTER ATMOSPHERIC PARTICLES - MOVED TO PSEUDO-ELEMENT */
@@ -1685,9 +1678,9 @@ body::before {
   opacity: 1;
 }
 .footer-section h3, .footer-section h4 {
-  color: var(--primary);
-  margin-bottom: 12px;
-  font-size: 1.0rem;
+  color: #2c2c2c;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-weight: 700;
@@ -1696,20 +1689,23 @@ body::before {
   margin-left: 0;
 }
 .footer-logo h3 { 
-  font-size: 1.5rem; 
-  margin-bottom: 15px;
-  font-weight: 700;
-  color: var(--primary);
+  font-size: 1.8rem !important; 
+  margin-bottom: 10px;
+  font-weight: 600 !important;
+  color: #2c2c2c !important;
+  font-family: 'Dancing Script', cursive !important;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3) !important;
 }
 .footer-logo i { 
   margin-right: 10px; 
-  color: var(--primary);
+  color: #2c2c2c;
+  filter: drop-shadow(1px 1px 2px rgba(255, 255, 255, 0.2));
 }
 .footer-section p { 
-  color: var(--gray); 
-  line-height: 1.5; 
-  margin-bottom: 15px;
-  font-size: 0.9rem;
+  color: rgba(44, 44, 44, 0.8); 
+  line-height: 1.4; 
+  margin-bottom: 10px;
+  font-size: 0.85rem;
   opacity: 0.9;
   transition: opacity 0.3s ease;
 }
@@ -1723,24 +1719,24 @@ body::before {
   margin-left: 0;
 }
 .footer-section ul li { 
-  margin-bottom: 12px; 
+  margin-bottom: 8px; 
   padding-left: 0;
 }
 .footer-section ul li a {
-  color: var(--gray); 
+  color: rgba(44, 44, 44, 0.7); 
   text-decoration: none; 
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative; 
   display: inline-block;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   border-radius: 6px;
-  padding: 8px 0px 8px 20px;
-  margin: 2px 0;
+  padding: 6px 0px 6px 20px;
+  margin: 1px 0;
 }
 
 .footer-section ul li a:hover {
-  color: var(--primary); 
-  background: rgba(139, 90, 150, 0.05);
+  color: #2c2c2c; 
+  background: rgba(255, 255, 255, 0.3);
   padding-left: 25px;
   transform: translateX(0px);
 }
@@ -1761,23 +1757,23 @@ body::before {
 }
 .social-links { 
   display: flex; 
-  gap: 15px; 
-  margin-top: 20px;
+  gap: 12px; 
+  margin-top: 15px;
   justify-content: flex-start;
   align-items: center;
   padding-left: 0;
   margin-left: 0;
 }
 .social-links a {
-  width: 45px; 
-  height: 45px; 
-  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  width: 40px; 
+  height: 40px; 
+  background: linear-gradient(135deg, rgba(44,44,44,0.1), rgba(44,44,44,0.05));
   backdrop-filter: blur(10px);
   border-radius: 50%;
   display: flex; 
   align-items: center; 
   justify-content: center; 
-  color: var(--primary); 
+  color: #2c2c2c; 
   text-decoration: none;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
   border: 2px solid rgba(139, 90, 150, 0.2);
@@ -1809,7 +1805,7 @@ body::before {
 }
 .footer-bottom {
   border-top: 1px solid rgba(139, 90, 150, 0.15);
-  padding-top: 18px;
+  padding-top: 12px;
   text-align: center;
   position: relative;
   background: linear-gradient(90deg, transparent, rgba(139, 90, 150, 0.02), transparent);
@@ -1827,7 +1823,7 @@ body::before {
 }
 
 .footer-bottom p {
-  color: var(--gray);
+  color: rgba(44, 44, 44, 0.6);
   margin: 0;
   font-size: 0.9rem;
   opacity: 0.8;
@@ -1838,14 +1834,14 @@ body::before {
 
 /* FAB & BACK TO TOP */
 .whatsapp-fab {
-  position: fixed; bottom: var(--golden-lg); right: var(--golden-lg); 
-  width: 65px; height: 65px; 
-  background: linear-gradient(135deg, #25D366 0%, #20B954 100%);
+  position: fixed; bottom: 30px; right: 90px; 
+  width: 50px; height: 50px; 
+  background: linear-gradient(135deg, #8B5A96 0%, #6B4574 100%);
   border-radius: 50%; display: flex; align-items: center; justify-content: center; 
-  color: var(--white); text-decoration: none; font-size: 1.8rem; 
+  color: var(--white); text-decoration: none; font-size: 1.4rem; 
   box-shadow: 
-    0 8px 25px rgba(37, 211, 102, 0.3),
-    0 3px 12px rgba(37, 211, 102, 0.2),
+    0 8px 25px rgba(139, 90, 150, 0.3),
+    0 3px 12px rgba(139, 90, 150, 0.2),
     inset 0 1px 0 rgba(255,255,255,0.2);
   z-index: 1000;
   transition: all var(--transition-premium); 
@@ -1855,13 +1851,13 @@ body::before {
 .whatsapp-fab:hover { 
   transform: scale(1.15) rotate(5deg); 
   box-shadow: 
-    0 15px 40px rgba(37, 211, 102, 0.4),
-    0 5px 20px rgba(37, 211, 102, 0.3);
+    0 15px 40px rgba(139, 90, 150, 0.4),
+    0 5px 20px rgba(139, 90, 150, 0.3);
 }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(139, 90, 150, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(139, 90, 150, 0); } 100% { box-shadow: 0 0 0 0 rgba(139, 90, 150, 0); } }
 
 .back-to-top {
-  position: fixed; bottom: 30px; left: 30px; width: 50px; height: 50px; background: var(--primary);
+  position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--primary);
   border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white);
   cursor: pointer; opacity: 0; visibility: hidden; transition: all var(--transition-normal); z-index: 999;
 }

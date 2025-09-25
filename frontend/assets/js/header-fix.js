@@ -13,6 +13,7 @@
     // Elementos críticos
     const header = document.getElementById('header');
     const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileClose = document.getElementById('mobile-close');
     const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
     const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
     const navLinks = document.querySelectorAll('.nav-link');
@@ -26,6 +27,7 @@
     console.log('✅ Header elements found:', {
       header: !!header,
       mobileToggle: !!mobileToggle,
+      mobileClose: !!mobileClose,
       mobileMenuOverlay: !!mobileMenuOverlay,
       navLinks: navLinks.length,
       mobileNavLinks: mobileNavLinks.length
@@ -39,10 +41,11 @@
         
         console.log('📱 Mobile toggle clicked');
         
-        // Toggle classes
-        mobileToggle.classList.toggle('active');
-        mobileMenuOverlay.classList.toggle('active');
-        document.body.classList.toggle('menu-open');
+        // Show menu and close button
+        mobileToggle.classList.add('active');
+        mobileMenuOverlay.classList.add('active');
+        if (mobileClose) mobileClose.classList.add('active');
+        document.body.classList.add('menu-open');
         
         console.log('📱 Menu state:', {
           toggleActive: mobileToggle.classList.contains('active'),
@@ -58,6 +61,15 @@
         }
       });
       
+      // Close button functionality
+      if (mobileClose) {
+        mobileClose.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          closeMobileMenu();
+        });
+      }
+      
       // Close menu when clicking on nav links
       mobileNavLinks.forEach(link => {
         link.addEventListener('click', function() {
@@ -69,12 +81,13 @@
     // Función para cerrar menú móvil
     function closeMobileMenu() {
       if (mobileToggle) mobileToggle.classList.remove('active');
+      if (mobileClose) mobileClose.classList.remove('active');
       if (mobileMenuOverlay) mobileMenuOverlay.classList.remove('active');
       document.body.classList.remove('menu-open');
       console.log('📱 Mobile menu closed');
     }
     
-    // Scroll header effect
+    // Scroll header effect with hide/show animation
     let lastScrollY = window.scrollY;
     let isScrolling = false;
     
@@ -82,11 +95,23 @@
       if (!isScrolling) {
         requestAnimationFrame(() => {
           const currentScrollY = window.scrollY;
+          const scrollDifference = currentScrollY - lastScrollY;
           
-          if (currentScrollY > 50) {
-            header.classList.add('scrolled');
+          // Show/hide header based on scroll direction
+          if (currentScrollY > 150) {
+            if (scrollDifference > 5) {
+              // Scrolling down - hide header
+              header.classList.add('header-hidden');
+              header.classList.remove('header-compact');
+            } else if (scrollDifference < -5) {
+              // Scrolling up - show header with compact style
+              header.classList.remove('header-hidden');
+              header.classList.add('header-compact');
+            }
           } else {
-            header.classList.remove('scrolled');
+            // Near top - show full header
+            header.classList.remove('header-hidden');
+            header.classList.remove('header-compact');
           }
           
           lastScrollY = currentScrollY;
@@ -125,6 +150,8 @@
       });
     }
     
+    // Hero scroll indicator eliminado
+
     // Active link highlighting
     function updateActiveLink() {
       const sections = document.querySelectorAll('section[id]');

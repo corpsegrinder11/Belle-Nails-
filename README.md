@@ -1,11 +1,11 @@
-# 💅 Beauty Pro - Sitio Web Profesional para Manicurista
+# 💅 Belle Nails Studio - Sitio Web Profesional para Manicurista
 
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)](https://vercel.com)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 
-Sitio web profesional para **Beauty Pro**, una manicurista especializada en Viña del Mar, Chile. Diseño premium con estética RAVEN y funcionalidades modernas.
+Sitio web profesional para **Belle Nails Studio**, una manicurista especializada en Viña del Mar, Chile. Diseño premium con estética moderna y funcionalidades optimizadas.
 
 ## ✨ Características Principales
 
