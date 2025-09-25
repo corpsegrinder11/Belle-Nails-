@@ -19,29 +19,55 @@
   
   <link rel="icon" href="frontend/assets/icons/favicon.svg" type="image/svg+xml">
 
-  <!-- Performance Optimizations -->
+  <!-- Google Fonts for Premium Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
-  <!-- Critical CSS -->
+  <!-- CRITICAL HEADER STYLES - ANTI-CONFLICT -->
   <style>
-    /* Inline critical CSS for LCP optimization */
-    .raven-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);height:80px;contain:layout style}
-    .raven-hero{min-height:100vh;display:flex;align-items:center;background-size:cover;background-position:center;contain:layout style paint}
-    .container{max-width:1200px;margin:0 auto;padding:0 20px;contain:layout}
-    .hero-title-feminine{font-size:clamp(2rem,5vw,4rem);font-weight:800;color:#fff;text-align:center}
-    body{font-family:'Open Sans',system-ui,-apple-system,sans-serif;overflow-x:hidden;width:100%;max-width:100vw}
-    *{box-sizing:border-box;margin:0;padding:0}
-    img{width:100%;height:auto}
+    /* FORCE HEADER VISIBILITY - MAXIMUM PRIORITY */
+    .raven-header{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;z-index:10000!important;background:rgba(255,255,255,0.95)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;height:80px!important;display:block!important;visibility:visible!important;opacity:1!important;box-shadow:0 2px 20px rgba(139,90,150,0.1)!important}
+    .raven-header *{visibility:visible!important;opacity:1!important}
+    .header-content{display:flex!important;align-items:center!important;justify-content:space-between!important;height:80px!important;width:100%!important;max-width:1200px!important;margin:0 auto!important;padding:0 20px!important;visibility:visible!important;opacity:1!important}
+    .header-content .logo{display:flex!important;align-items:center!important;gap:8px!important;font-size:1.5rem!important;font-weight:700!important;color:#8B5A96!important;text-decoration:none!important;visibility:visible!important;opacity:1!important;font-family:'Open Sans',Arial,sans-serif!important}
+    .header-content .logo span{font-family:'Open Sans',Arial,sans-serif!important;font-weight:700!important;color:#8B5A96!important;letter-spacing:1px!important;visibility:visible!important;opacity:1!important}
+    .header-content .logo i{color:#8B5A96!important;font-size:1.5rem!important;visibility:visible!important;opacity:1!important}
+    .main-nav{display:flex!important;justify-content:center!important;position:absolute!important;left:50%!important;transform:translateX(-50%)!important;visibility:visible!important;opacity:1!important}
+    .main-nav ul{display:flex!important;list-style:none!important;margin:0!important;padding:0!important;gap:30px!important;align-items:center!important;visibility:visible!important;opacity:1!important}
+    .main-nav ul li{visibility:visible!important;opacity:1!important}
+    .nav-link{color:#495057!important;text-decoration:none!important;font-weight:500!important;transition:color 0.3s ease!important;padding:10px 5px!important;font-family:'Open Sans',Arial,sans-serif!important;visibility:visible!important;opacity:1!important}
+    .nav-link:hover,.nav-link.active{color:#8B5A96!important}
+    .cta-button{background:#8B5A96!important;color:white!important;padding:10px 20px!important;border-radius:25px!important;font-weight:600!important;text-decoration:none!important;font-family:'Open Sans',Arial,sans-serif!important;visibility:visible!important;opacity:1!important}
+    .cta-button:hover{background:#6B4574!important;color:white!important;transform:translateY(-2px)!important}
+    .mobile-toggle{display:none!important;flex-direction:column!important;cursor:pointer!important;gap:4px!important;visibility:visible!important;opacity:1!important;padding:5px!important}
+    .mobile-toggle span{width:25px!important;height:3px!important;background:#495057!important;display:block!important;border-radius:2px!important;visibility:visible!important;opacity:1!important}
+    .mobile-menu-overlay{position:fixed!important;top:0!important;left:0!important;width:100%!important;height:100vh!important;background:rgba(255,255,255,0.98)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;z-index:9999!important;display:none!important;opacity:0!important;visibility:hidden!important;transition:all 0.3s ease!important}
+    .mobile-menu-overlay.active{display:flex!important;opacity:1!important;visibility:visible!important}
+    .mobile-menu-content{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important}
+    .mobile-nav{list-style:none!important;padding:0!important;margin:0!important;text-align:center!important}
+    .mobile-nav li{margin:20px 0!important}
+    .mobile-nav-link{display:block!important;color:#495057!important;text-decoration:none!important;font-size:1.2rem!important;font-weight:500!important;padding:15px 0!important;transition:color 0.3s ease!important;font-family:'Open Sans',Arial,sans-serif!important}
+    .mobile-nav-link:hover{color:#8B5A96!important}
+    .mobile-nav .cta-button{background:#8B5A96!important;color:white!important;padding:15px 30px!important;border-radius:25px!important;margin-top:20px!important;display:inline-block!important;font-weight:600!important}
+    .mobile-nav .cta-button:hover{background:#6B4574!important;color:white!important}
+    /* TOGGLE ANIMATION */
+    .mobile-toggle.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)!important}
+    .mobile-toggle.active span:nth-child(2){opacity:0!important}
+    .mobile-toggle.active span:nth-child(3){transform:rotate(-45deg) translate(7px,-6px)!important}
+    /* RESPONSIVE */
+    @media (max-width:768px){.raven-header{height:65px!important}.header-content{height:65px!important}.main-nav{display:none!important}.mobile-toggle{display:flex!important}}
+    @media (max-width:480px){.raven-header{height:60px!important}.header-content{height:60px!important;padding:0 15px!important}.header-content .logo{font-size:1.3rem!important}}
+    /* PREVENT BODY SCROLL WHEN MENU OPEN */
+    body.menu-open{overflow:hidden!important}
+    /* FONT LOADING OPTIMIZATION */
+    .header-content .logo span,.nav-link,.mobile-nav-link,.cta-button{font-family:'Open Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif!important;font-display:swap!important}
   </style>
   
-  <!-- Fonts with optimized loading -->
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Main Stylesheets -->
-  <link rel="stylesheet" href="frontend/assets/css/raven-style.css" data-critical>
-  <link rel="stylesheet" href="frontend/assets/css/performance.css" media="print" onload="this.media='all'">
+  <!-- RAVEN Professional Theme -->
+  <link rel="stylesheet" href="frontend/assets/css/raven-style.css" />
+  <!-- Header Fix -->
+  <link rel="stylesheet" href="frontend/assets/css/header-fix.css" />
 </head>
 
 <body class="raven-theme">
@@ -604,14 +630,206 @@
     <i class="fas fa-chevron-up"></i>
   </div>
 
-  <!-- Performance Optimization Scripts -->
-  <script src="frontend/assets/js/performance-optimizer.js" async></script>
+  <!-- ANTI-CONFLICT HEADER SCRIPT -->
+  <script>
+    // HEADER ANTI-CONFLICT SYSTEM - Immediate execution
+    (function(){
+      console.log('🔧 Header Anti-Conflict System Loading...');
+      
+      // Force header visibility with maximum priority
+      function forceHeaderVisibility() {
+        var existingStyle = document.getElementById('header-force-visibility');
+        if (existingStyle) existingStyle.remove();
+        
+        var style = document.createElement('style');
+        style.id = 'header-force-visibility';
+        style.textContent = `
+          .raven-header, .raven-header * {
+            visibility: visible !important;
+            opacity: 1 !important;
+          }
+          .header-content {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+          }
+          .main-nav {
+            display: flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+          }
+          .header-content .logo,
+          .header-content .logo span,
+          .header-content .logo i,
+          .nav-link,
+          .cta-button,
+          .mobile-toggle {
+            visibility: visible !important;
+            opacity: 1 !important;
+          }
+          @media (max-width: 768px) {
+            .main-nav { display: none !important; }
+            .mobile-toggle { display: flex !important; }
+          }
+        `;
+        document.head.appendChild(style);
+      }
+      
+      // Execute immediately
+      forceHeaderVisibility();
+      
+      // Mobile menu functionality
+      function initMobileMenu() {
+        var mobileToggle = document.getElementById('mobile-toggle');
+        var mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+        var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        
+        if (mobileToggle && mobileMenuOverlay) {
+          mobileToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            mobileToggle.classList.toggle('active');
+            mobileMenuOverlay.classList.toggle('active');
+            document.body.classList.toggle('menu-open');
+          });
+          
+          mobileNavLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+              mobileToggle.classList.remove('active');
+              mobileMenuOverlay.classList.remove('active');
+              document.body.classList.remove('menu-open');
+            });
+          });
+          
+          mobileMenuOverlay.addEventListener('click', function(e) {
+            if (e.target === mobileMenuOverlay) {
+              mobileToggle.classList.remove('active');
+              mobileMenuOverlay.classList.remove('active');
+              document.body.classList.remove('menu-open');
+            }
+          });
+        }
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+          anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            var target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              var headerHeight = 80;
+              var targetPosition = target.offsetTop - headerHeight;
+              window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+            }
+          });
+        });
+      }
+      
+      // DOM Content Loaded handler
+      document.addEventListener('DOMContentLoaded', function() {
+        console.log('🔧 Header Anti-Conflict DOM Ready');
+        
+        // Re-force visibility
+        forceHeaderVisibility();
+        
+        // Initialize mobile menu
+        initMobileMenu();
+        
+        // Apply direct styles to prevent disappearing
+        function applyDirectStyles() {
+          var elements = [
+            { selector: '#header', styles: { display: 'block', visibility: 'visible', opacity: '1' }},
+            { selector: '.header-content', styles: { display: 'flex', visibility: 'visible', opacity: '1' }},
+            { selector: '.logo', styles: { visibility: 'visible', opacity: '1' }},
+            { selector: '.logo span', styles: { visibility: 'visible', opacity: '1' }},
+            { selector: '.logo i', styles: { visibility: 'visible', opacity: '1' }},
+            { selector: '.main-nav', styles: { visibility: 'visible', opacity: '1' }},
+            { selector: '.mobile-toggle', styles: { visibility: 'visible', opacity: '1' }}
+          ];
+          
+          elements.forEach(function(item) {
+            var el = document.querySelector(item.selector);
+            if (el) {
+              Object.keys(item.styles).forEach(function(prop) {
+                el.style.setProperty(prop, item.styles[prop], 'important');
+              });
+            }
+          });
+        }
+        
+        // Apply styles multiple times to ensure they stick
+        applyDirectStyles();
+        setTimeout(applyDirectStyles, 50);
+        setTimeout(applyDirectStyles, 200);
+        setTimeout(applyDirectStyles, 500);
+        setTimeout(applyDirectStyles, 1000);
+        
+        // Set up mutation observer to prevent hiding
+        var observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+              var target = mutation.target;
+              if (target.classList && (
+                target.classList.contains('raven-header') || 
+                target.classList.contains('header-content') || 
+                target.classList.contains('logo') ||
+                target.classList.contains('main-nav')
+              )) {
+                // Re-force visibility immediately
+                target.style.setProperty('visibility', 'visible', 'important');
+                target.style.setProperty('opacity', '1', 'important');
+                if (target.classList.contains('header-content')) {
+                  target.style.setProperty('display', 'flex', 'important');
+                }
+                if (target.classList.contains('main-nav')) {
+                  target.style.setProperty('display', 'flex', 'important');
+                }
+              }
+            }
+          });
+        });
+        
+        // Observe header for any changes
+        var header = document.getElementById('header');
+        if (header) {
+          observer.observe(header, { 
+            attributes: true, 
+            childList: true, 
+            subtree: true,
+            attributeFilter: ['style', 'class']
+          });
+        }
+        
+        console.log('✅ Header Anti-Conflict System Active');
+      });
+      
+      // Window load fallback
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          console.log('🔧 Header Anti-Conflict Window Load Check');
+          forceHeaderVisibility();
+          
+          var header = document.getElementById('header');
+          if (header) {
+            var computedStyle = window.getComputedStyle(header);
+            if (computedStyle.visibility === 'hidden' || computedStyle.opacity === '0') {
+              console.log('🚨 Header hidden detected - re-forcing visibility');
+              header.style.setProperty('visibility', 'visible', 'important');
+              header.style.setProperty('opacity', '1', 'important');
+              header.style.setProperty('display', 'block', 'important');
+            }
+          }
+        }, 100);
+      });
+      
+    })();
+  </script>
   
   <!-- RAVEN Scripts -->
-  <script src="frontend/assets/js/raven-script.js" defer></script>
+  <script src="frontend/assets/js/raven-script.js"></script>
+  <!-- Header Fix Scripts -->
+  <script src="frontend/assets/js/header-fix.js"></script>
   
   <!-- Sanity CMS Integration -->
-  <script src="frontend/assets/js/sanity-client.js" defer></script>
+  <script src="frontend/assets/js/sanity-client.js"></script>
   
   <script>
     // Set current year in footer

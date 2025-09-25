@@ -2,14 +2,16 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#8B5A96" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="Beauty Pro • Manicurista premium en Viña del Mar: esmaltado gel, nail art, spa de manos. Reserva por WhatsApp." />
+  <meta name="keywords" content="manicurista, nail art, esmaltado gel, viña del mar, uñas, beauty, manicura spa" />
+  <meta name="author" content="Beauty Pro" />
+  <meta name="robots" content="index, follow" />
 
   <title>Beauty Pro | Manicurista Profesional en Viña del Mar</title>
 
-  <!-- OpenSans from RAVEN -->
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Critical Font Preloads - BLOCKING TO PREVENT FOUC -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
   <!-- SEO -->
@@ -17,31 +19,81 @@
   <meta property="og:description" content="Manicurista premium: esmaltado gel, nail art personalizado y spa de manos." />
   <meta property="og:image" content="https://images.unsplash.com/photo-1604654894613-6b57b7b9e3b6?q=80&w=1600&auto=format&fit=crop" />
   
+  <!-- Favicon and Icons -->
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#8B5A96" />
 
-  <!-- Performance Optimizations -->
+  <!-- Premium Typography - Optimized Loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
   
-  <!-- Critical CSS -->
+  <!-- NUCLEAR CSS OVERRIDE - ELIMINATES ALL CONFLICTS -->
   <style>
-    /* Inline critical CSS for LCP optimization */
-    .raven-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);height:80px;contain:layout style}
-    .raven-hero{min-height:100vh;display:flex;align-items:center;background-size:cover;background-position:center;contain:layout style paint}
-    .container{max-width:1200px;margin:0 auto;padding:0 20px;contain:layout}
-    .hero-title-feminine{font-size:clamp(2rem,5vw,4rem);font-weight:800;color:#fff;text-align:center}
-    body{font-family:'Open Sans',system-ui,-apple-system,sans-serif;overflow-x:hidden;width:100%;max-width:100vw}
-    *{box-sizing:border-box;margin:0;padding:0}
-    img{width:100%;height:auto}
+    /* NUCLEAR RESET - MAXIMUM PRIORITY */
+    .raven-header * { 
+      all: unset !important; 
+      box-sizing: border-box !important; 
+      visibility: visible !important; 
+      opacity: 1 !important; 
+    }
+    /* FORCE HEADER FOUNDATION */
+    .raven-header { 
+      position: fixed !important; 
+      top: 0 !important; 
+      width: 100% !important; 
+      z-index: 999999 !important; 
+      height: 80px !important; 
+      display: block !important; 
+    }
+    .header-content { 
+      display: flex !important; 
+      height: 100% !important; 
+    }
   </style>
   
-  <!-- Fonts with optimized loading -->
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Open+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- NUCLEAR HEADER SCRIPT - ULTRA SIMPLE -->
+  <script>
+    // NUCLEAR HEADER FIX - Immediate execution
+    (function(){
+      console.log('🚀 Nuclear Header Fix Loading...');
+      
+      // Ultra-aggressive style injection
+      function nuclearHeaderFix() {
+        var style = document.createElement('style');
+        style.id = 'nuclear-header-override';
+        style.textContent = '.raven-header{position:fixed!important;top:0!important;width:100%!important;z-index:999999!important;height:80px!important;display:block!important}.header-content{display:flex!important;height:100%!important}.raven-header *{visibility:visible!important;opacity:1!important}';
+        document.head.appendChild(style);
+      }
+      
+      // Execute immediately
+      nuclearHeaderFix();
+      
+      // Force on DOM ready
+      document.addEventListener('DOMContentLoaded', function() {
+        nuclearHeaderFix();
+        console.log('✅ Nuclear Header Fix Active');
+      });
+      
+      // Force on window load
+      window.addEventListener('load', function() {
+        nuclearHeaderFix();
+      });
+      
+    })();
+  </script>
   
-  <!-- Main Stylesheets -->
-  <link rel="stylesheet" href="assets/css/raven-style.css" data-critical>
-  <link rel="stylesheet" href="assets/css/performance.css" media="print" onload="this.media='all'">
+  <!-- Critical CSS for Performance -->
+  <link rel="stylesheet" href="assets/css/critical-performance.css" />
+  <!-- RAVEN Professional Theme -->
+  <link rel="stylesheet" href="assets/css/raven-style.css" />
+  <!-- Performance Optimizations -->
+  <link rel="stylesheet" href="assets/css/performance-optimizations.css" />
+  <!-- Mobile Optimizations -->
+  <link rel="stylesheet" href="assets/css/mobile-optimizations.css" />
+  <!-- HEADER NUCLEAR FIX - MÁXIMA PRIORIDAD - OVERRIDE TODO -->
+  <link rel="stylesheet" href="assets/css/header-nuclear-fix.css" />
 </head>
 
 <body class="raven-theme">
@@ -92,7 +144,7 @@
   <!-- Hero Section -->
   <section class="raven-hero" id="home">
     <div class="hero-overlay"></div>
-    <div class="hero-background" style="background-image: url('assets/images/recursos/header.webp');" fetchpriority="high"></div>
+    <div class="hero-background" style="background-image: url('assets/images/recursos/header.webp');" loading="lazy"></div>
     
     <div class="container">
       <div class="hero-content">
@@ -206,7 +258,7 @@
 
       <div class="projects-grid" id="gallery-grid">
         <div class="project-item fade-in">
-          <img src="assets/images/recursos/nails art floral premium.jpg" alt="Nail Art Floral Premium">
+          <img data-src="assets/images/recursos/nails art floral premium.jpg" alt="Nail Art Floral Premium" loading="lazy">
           <div class="project-info">
             <h4>Nail Art Floral</h4>
             <p>Diseño premium personalizado con técnicas avanzadas de nail art y acabados profesionales</p>
@@ -217,7 +269,7 @@
         </div>
 
         <div class="project-item fade-in">
-          <img src="assets/images/recursos/gel frances moderno.jpg" alt="Gel Francés Moderno">
+          <img data-src="assets/images/recursos/gel frances moderno.jpg" alt="Gel Francés Moderno" loading="lazy">
           <div class="project-info">
             <h4>Gel Francés Moderno</h4>
             <p>Acabado profesional elegante con técnica de gel y diseño contemporáneo refinado</p>
@@ -228,7 +280,7 @@
         </div>
 
         <div class="project-item fade-in">
-          <img src="assets/images/recursos/manicure clasico elegante.webp" alt="Manicure Clásico Elegante">
+          <img data-src="assets/images/recursos/manicure clasico elegante.webp" alt="Manicure Clásico Elegante" loading="lazy">
           <div class="project-info">
             <h4>Manicure Clásico</h4>
             <p>Elegancia atemporal con técnicas tradicionales y acabado impecable de larga duración</p>
@@ -239,7 +291,7 @@
         </div>
 
         <div class="project-item fade-in">
-          <img src="assets/images/recursos/uñas acrilicas con cristales.jpg" alt="Uñas Acrílicas con Cristales">
+          <img data-src="assets/images/recursos/uñas acrilicas con cristales.jpg" alt="Uñas Acrílicas con Cristales" loading="lazy">
           <div class="project-info">
             <h4>Acrílicas con Cristales</h4>
             <p>Lujo y sofisticación con cristales Swarovski y técnica acrílica de alta gama</p>
@@ -250,7 +302,7 @@
         </div>
 
         <div class="project-item fade-in">
-          <img src="assets/images/recursos/uñas diseño geometrico.jpg" alt="Uñas Diseño Geométrico">
+          <img data-src="assets/images/recursos/uñas diseño geometrico.jpg" alt="Uñas Diseño Geométrico" loading="lazy">
           <div class="project-info">
             <h4>Diseño Geométrico</h4>
             <p>Arte moderno y preciso con patrones geométricos únicos y colores vibrantes</p>
@@ -261,7 +313,7 @@
         </div>
 
         <div class="project-item fade-in">
-          <img src="assets/images/recursos/imagenes acrilicas elegantes.jpg" alt="Imágenes Acrílicas Elegantes">
+          <img data-src="assets/images/recursos/imagenes acrilicas elegantes.jpg" alt="Imágenes Acrílicas Elegantes" loading="lazy">
           <div class="project-info">
             <h4>Acrílicas Elegantes</h4>
             <p>Técnica profesional avanzada con acabado natural y durabilidad excepcional</p>
@@ -317,7 +369,7 @@
           
           <div class="about-image-premium slide-in-right">
             <div class="image-container">
-              <img src="assets/images/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez - Beauty Pro Professional">
+              <img data-src="assets/images/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez - Beauty Pro Professional" loading="lazy">
               <div class="image-overlay">
                 <div class="experience-badge">
                   <span class="years">5+</span>
@@ -386,7 +438,7 @@
             </div>
             <div class="testimonial-author">
               <div class="author-image">
-                <img src="RAVEN/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez">
+                <img data-src="assets/images/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez" loading="lazy">
               </div>
               <div class="author-info">
                 <h4>Sofía Martínez</h4>
@@ -420,7 +472,7 @@
           </blockquote>
           <div class="founder-info">
             <div class="founder-avatar">
-              <img src="assets/images/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez Avatar">
+              <img data-src="assets/images/recursos/Sofia ejemplo.jpg" alt="Sofía Martínez Avatar" loading="lazy">
             </div>
             <div class="founder-details">
               <h4>Sofía Martínez</h4>
@@ -625,15 +677,15 @@
 
   <!-- RAVEN Elegant Lightbox - No external dependencies -->
   
-  <!-- Performance Optimization Scripts -->
-  <script src="assets/js/performance-optimizer.js" async></script>
-  
+  <!-- HEADER FIX - CRITICAL SCRIPT -->
+  <script src="assets/js/header-fix.js"></script>
+  <!-- Critical Performance Scripts -->
+  <script src="assets/js/image-optimization.js"></script>
+  <script src="assets/js/performance-optimizations.js"></script>
   <!-- RAVEN Scripts -->
-  <script src="assets/js/raven-script.js" defer></script>
+  <script src="assets/js/raven-script.js"></script>
   
-  <!-- Sanity CMS Integration -->
-  <script src="assets/js/sanity-client.js" defer></script>
-
+  <!-- Gallery Lightbox Script -->
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       console.log('🔍 DOM loaded, checking PhotoSwipe...');
@@ -641,6 +693,7 @@
       // Verificar elementos de galería
       const gallery = document.querySelector('[data-pswp-gallery="galeria-principal"]');
       const buttons = document.querySelectorAll('a.project-view-btn');
+      
       console.log('Gallery container:', gallery);
       console.log('Gallery buttons found:', buttons.length);
       
@@ -776,8 +829,8 @@
     }
   </script>
 
-  <!-- Sanity CMS Integration -->
-  <script src="assets/js/sanity-client.js"></script>
+  <!-- Sanity CMS Integration - Lazy Load -->
+  <script defer src="assets/js/sanity-client.js"></script>
   
   <script>
     // Set current year in footer
@@ -786,8 +839,31 @@
       
     // Initialize CMS when everything is loaded
     window.addEventListener('load', () => {
-      console.log('🔄 Inicializando sistema CMS...');
+      console.log('Inicializando sistema CMS...');
       // El cliente Sanity se inicializa automáticamente via DOMContentLoaded
+      
+      // Performance monitoring
+      if ('performance' in window) {
+        setTimeout(() => {
+          const perfData = performance.getEntriesByType('navigation')[0];
+          console.log('Beauty Pro Performance Metrics:');
+          console.log(`DOM Content Loaded: ${Math.round(perfData.domContentLoadedEventEnd - perfData.domContentLoadedEventStart)}ms`);
+          console.log(`Load Complete: ${Math.round(perfData.loadEventEnd - perfData.loadEventStart)}ms`);
+          
+          // Largest Contentful Paint
+          const lcpEntries = performance.getEntriesByType('largest-contentful-paint');
+          if (lcpEntries.length > 0) {
+            const lcp = lcpEntries[lcpEntries.length - 1];
+            console.log(`Largest Contentful Paint: ${Math.round(lcp.startTime)}ms`);
+          }
+          
+          // First Contentful Paint
+          const fcpEntries = performance.getEntriesByType('paint');
+          fcpEntries.forEach(entry => {
+            console.log(`${entry.name}: ${Math.round(entry.startTime)}ms`);
+          });
+        }, 0);
+      }
     });
   </script>
 
