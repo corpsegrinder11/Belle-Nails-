@@ -96,6 +96,9 @@
   justify-content: space-between !important;
   height: 80px !important;
   width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
   position: relative !important;
   background: transparent !important;
 }
@@ -135,9 +138,12 @@
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
-  flex: 1 !important;
-  margin: 0 120px !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
   height: 100% !important;
+  z-index: 10 !important;
 }
 
 .main-nav ul {
@@ -174,8 +180,13 @@
   color: #8B5A96 !important;
 }
 
-/* CTA BUTTON - ATOMIC STYLES */
+/* CTA BUTTON - RIGHT SIDE - ATOMIC STYLES */
+.header-content .cta-button,
 .main-nav .cta-button {
+  position: absolute !important;
+  right: 20px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
   background: #8B5A96 !important;
   color: white !important;
   padding: 10px 20px !important;
@@ -184,19 +195,19 @@
   text-decoration: none !important;
   font-size: 0.9rem !important;
   font-family: 'Open Sans', Arial, sans-serif !important;
-  margin-left: 15px !important;
-  flex-shrink: 0 !important;
   white-space: nowrap !important;
   transition: all 0.3s ease !important;
   cursor: pointer !important;
   display: inline-block !important;
   border: none !important;
+  z-index: 20 !important;
 }
 
+.header-content .cta-button:hover,
 .main-nav .cta-button:hover {
   background: #6B4574 !important;
   color: white !important;
-  transform: translateY(-2px) !important;
+  transform: translateY(-50%) translateY(-2px) !important;
 }
 
 /* MOBILE TOGGLE - ATOMIC STYLES */
@@ -347,11 +358,13 @@
   .header-content {
     height: 65px !important;
     justify-content: space-between !important;
+    padding: 0 20px !important;
   }
   
   .header-content .logo {
     position: static !important;
     transform: none !important;
+    flex-shrink: 0 !important;
   }
   
   .main-nav {
@@ -362,6 +375,12 @@
     display: flex !important;
     position: static !important;
     transform: none !important;
+    flex-shrink: 0 !important;
+  }
+  
+  .header-content .cta-button,
+  .main-nav .cta-button {
+    display: none !important;
   }
 }
 
